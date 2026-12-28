@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Ganti ke https://github.com/RadhityaOG.png sementara kalau belum upload PNG rounded -->
-<img src="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/refs/heads/main/assets/IMG_7495.jpeg" width="124" alt="RadhityaOG" />
+<img src="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/refs/heads/main/assets/IMG_7495.jpeg" alt="GHN Logo" width="100" height="100" style="border-radius: 22px;">
 
 <h1>Ghani · RadhityaOG</h1>
 
