@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Ganti ke https://github.com/RadhityaOG.png sementara kalau belum upload PNG rounded -->
-<img src="./assets/avatar-rounded.png" width="124" alt="RadhityaOG" />
+<img src="assets/IMG_7495.jpeg" width="124" alt="RadhityaOG" />
 
 <h1>Ghani · RadhityaOG</h1>
 
