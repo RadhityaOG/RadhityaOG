@@ -5,361 +5,693 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ghani (RadhityaOG) — AI-Assisted Developer Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          colors: {
+            accent: '#8b5cf6',
+            obsidian: '#050505',
+          },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
-        }
-      }
-    }
+        },
+      },
+    };
   </script>
   <style>
     :root {
-      --bg-base: #09090b;
-      --surface: rgba(24, 24, 27, 0.55);
-      --border-subtle: rgba(63, 63, 70, 0.45);
-      --border-hover: rgba(113, 113, 122, 0.7);
+      --bg: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --border: rgba(24, 24, 27, 0.08);
+      --text: #0a0a0c;
+      --muted: #52525b;
+      --accent: #8b5cf6;
+    }
+
+    html.dark {
+      --bg: #050505;
+      --surface: rgba(16, 16, 20, 0.68);
+      --surface-solid: #0d0d11;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
     }
 
     body {
-      background-color: var(--bg-base);
-      color: #f4f4f5;
-      background-image:
-        radial-gradient(circle at 50% -10%, rgba(63, 63, 70, 0.25), transparent 55%),
-        radial-gradient(circle at 100% 40%, rgba(39, 39, 42, 0.18), transparent 45%);
+      background-color: var(--bg);
+      color: var(--text);
       overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    .glass-nav {
-      background: rgba(9, 9, 11, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 18% -5%, rgba(139, 92, 246, 0.16), transparent 62%),
+        radial-gradient(520px circle at 85% 15%, rgba(139, 92, 246, 0.09), transparent 58%);
     }
 
-    .glass-card {
+    html:not(.dark) .bg-ambient {
+      background:
+        radial-gradient(640px circle at 18% -5%, rgba(139, 92, 246, 0.12), transparent 62%),
+        radial-gradient(520px circle at 85% 15%, rgba(139, 92, 246, 0.06), transparent 58%);
+    }
+
+    .floating-glass {
       background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.25s ease,
-                  background-color 0.25s ease,
-                  box-shadow 0.25s ease;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background-color 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
 
-    .glass-card:hover {
+    .nav-scrolled {
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      border-color: rgba(139, 92, 246, 0.28);
+    }
+
+    html:not(.dark) .nav-scrolled {
+      box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.2);
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(139, 92, 246, 0.45);
       transform: translateY(-2px);
-      border-color: var(--border-hover);
-      background: rgba(39, 39, 42, 0.52);
-      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 36px -22px rgba(139, 92, 246, 0.45);
     }
 
     .drawer-transition {
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
 
-    /* Smooth Enter Animation */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     .reveal {
       opacity: 0;
-      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal-1 { animation-delay: 0.05s; }
-    .reveal-2 { animation-delay: 0.14s; }
-    .reveal-3 { animation-delay: 0.22s; }
-    .reveal-4 { animation-delay: 0.3s; }
 
-    /* Seamless Cross-Site Transition Curtain */
-    #pageTransition {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: #09090b;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    #pageTransition.active {
+    .reveal.is-visible {
       opacity: 1;
-      pointer-events: all;
+      transform: translateY(0);
     }
 
-    @keyframes pulseBar {
-      0%, 100% { transform: scaleX(0.35); opacity: 0.4; }
-      50% { transform: scaleX(1); opacity: 1; }
-    }
-    .loading-bar {
-      width: 110px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #f4f4f5, transparent);
-      transform-origin: center;
-      animation: pulseBar 1s ease-in-out infinite;
+    .delay-1 { transition-delay: 80ms; }
+    .delay-2 { transition-delay: 160ms; }
+    .delay-3 { transition-delay: 240ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .bento-card,
+      .drawer-transition,
+      .floating-glass {
+        transition: none !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-zinc-700 selection:text-white">
+<body class="min-h-screen antialiased selection:bg-[#8b5cf6]/30 selection:text-white">
+  <div class="bg-ambient" aria-hidden="true"></div>
 
-  <!-- Cross-Site Page Transition Overlay -->
-  <div id="pageTransition" aria-hidden="true">
-    <div class="flex flex-col items-center gap-3">
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 font-mono text-sm font-semibold text-white">
-        G
-      </div>
-      <div class="loading-bar rounded-full"></div>
-      <p id="transitionLabel" class="font-mono text-[11px] tracking-wider text-zinc-400 uppercase">Opening project...</p>
-    </div>
-  </div>
-
-  <!-- Unified Ecosystem Navbar (Persis gaya IPA Library) -->
-  <header class="glass-nav fixed top-0 left-0 right-0 z-40 border-b border-zinc-800/80">
-    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5">
-      <a href="#beranda" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition hover:opacity-85">
-        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 font-mono text-xs text-zinc-200">G</span>
+  <!-- Floating Glassmorphism Navbar -->
+  <div class="fixed top-4 left-0 right-0 z-40 px-4">
+    <header
+      id="floatingNav"
+      class="floating-glass mx-auto flex h-14 max-w-4xl items-center justify-between rounded-2xl px-4"
+    >
+      <a
+        href="#beranda"
+        class="flex items-center gap-2.5 text-sm font-semibold tracking-tight transition hover:opacity-85"
+      >
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#8b5cf6]/15 font-mono text-xs font-semibold text-[#8b5cf6] border border-[#8b5cf6]/35">
+          G
+        </span>
         <span>RadhityaOG</span>
-        <span class="hidden rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] font-normal text-zinc-400 sm:inline-block">hub</span>
       </a>
 
-      <!-- Hamburger Button (Garis 3) -->
-      <button id="menuBtn" aria-label="Toggle Menu" class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-300 transition hover:border-zinc-600 hover:text-white active:scale-95">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-  </header>
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle (ID / EN) -->
+        <button
+          id="langBtn"
+          type="button"
+          aria-label="Switch Language"
+          class="flex h-9 items-center gap-1 rounded-xl border border-[var(--border)] px-2.5 font-mono text-[11px] font-medium transition hover:border-[#8b5cf6]/50"
+        >
+          <span id="langID" class="text-[#8b5cf6]">ID</span>
+          <span class="opacity-35">/</span>
+          <span id="langEN" class="opacity-50">EN</span>
+        </button>
 
-  <!-- Overlay & Slide-out Drawer Menu -->
-  <div id="menuOverlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm opacity-0 transition-opacity duration-200"></div>
-  <aside id="menuDrawer" class="drawer-transition fixed top-0 right-0 z-50 flex h-full w-72 translate-x-full flex-col justify-between border-l border-zinc-800 bg-zinc-950 p-6 shadow-2xl">
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          id="themeBtn"
+          type="button"
+          aria-label="Toggle Theme"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] transition hover:border-[#8b5cf6]/50"
+        >
+          <!-- Sun (shown in dark mode) -->
+          <svg id="sunIcon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <!-- Moon (shown in light mode) -->
+          <svg id="moonIcon" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+
+        <!-- Hamburger Menu (Garis 3) -->
+        <button
+          id="menuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="menuDrawer"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] transition hover:border-[#8b5cf6]/50"
+        >
+          <svg class="h-4.5 w-4.5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Overlay & Floating Slide-out Drawer -->
+  <div
+    id="menuOverlay"
+    class="fixed inset-0 z-50 hidden bg-black/60 opacity-0 backdrop-blur-sm transition-opacity duration-250"
+  ></div>
+  <aside
+    id="menuDrawer"
+    aria-label="Ecosystem Navigation"
+    class="drawer-transition fixed top-3 right-3 bottom-3 z-50 flex w-72 max-w-[calc(100vw-1.5rem)] translate-x-[115%] flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface-solid)] p-5 shadow-2xl"
+  >
     <div>
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
-        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">Ecosystem Hub</span>
-        <button id="closeBtn" aria-label="Close Menu" class="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-900 hover:text-white">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-4">
+        <span data-i18n="navEcosystem" class="font-mono text-xs uppercase tracking-widest text-[#8b5cf6]">Ekosistem</span>
+        <button
+          id="closeBtn"
+          type="button"
+          aria-label="Close Menu"
+          class="rounded-lg p-1.5 opacity-70 transition hover:bg-[#8b5cf6]/15 hover:opacity-100"
+        >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <nav class="mt-6 flex flex-col gap-1.5">
-        <a href="https://radhityaog.github.io/IPA-Libary/" data-transition="GHN Library" class="drawer-link site-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+      <p data-i18n="navSubtitle" class="mt-4 text-xs leading-relaxed text-[var(--muted)]">
+        Semua web jalan terpisah, tapi nyambung lewat satu navigasi.
+      </p>
+
+      <!-- Tanpa menu Profile/Beranda — murni link ekosistem -->
+      <nav class="mt-5 flex flex-col gap-1.5">
+        <a
+          href="https://radhityaog.github.io/IPA-Libary/"
+          target="_blank"
+          rel="noopener"
+          class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium transition hover:border-[#8b5cf6]/35 hover:bg-[#8b5cf6]/10"
+        >
           <span>GHN Library (IPA Repo)</span>
-          <span class="text-xs text-zinc-500">↗</span>
+          <span class="font-mono text-xs text-[#8b5cf6]">↗</span>
         </a>
-        <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" data-transition="AI-FOR-WHATSAPP" class="drawer-link site-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+        <a
+          href="https://radhityaog.github.io/AI-FOR-WHATSAPP/"
+          target="_blank"
+          rel="noopener"
+          class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium transition hover:border-[#8b5cf6]/35 hover:bg-[#8b5cf6]/10"
+        >
           <span>AI-FOR-WHATSAPP</span>
-          <span class="text-xs text-zinc-500">↗</span>
+          <span class="font-mono text-xs text-[#8b5cf6]">↗</span>
         </a>
-        <div class="my-2 border-t border-zinc-800/70"></div>
-        <a href="https://github.com/RadhityaOG" data-transition="GitHub Profile" class="drawer-link site-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-white">
-          <span>GitHub Profile</span>
-          <span class="text-xs text-zinc-500">↗</span>
+        <div class="my-2 border-t border-[var(--border)]"></div>
+        <a
+          href="https://github.com/RadhityaOG"
+          target="_blank"
+          rel="noopener"
+          class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium text-[var(--muted)] transition hover:border-[var(--border)] hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]"
+        >
+          <span data-i18n="btnGithub">GitHub Profile</span>
+          <span class="font-mono text-xs opacity-60">↗</span>
         </a>
       </nav>
     </div>
 
-    <div class="border-t border-zinc-800 pt-4 text-xs text-zinc-500">
+    <div class="border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
       <p class="font-mono">radhityaog.github.io</p>
-      <p class="mt-1">Built & iterated with AI.</p>
+      <p class="mt-1">Built &amp; iterated with AI.</p>
     </div>
   </aside>
 
-  <!-- Main Content: Beranda / Profile Hub -->
-  <main id="beranda" class="mx-auto max-w-4xl px-5 pt-28 pb-24">
+  <!-- Main Content (Asymmetric Bento Grid) -->
+  <main id="beranda" class="mx-auto max-w-4xl px-4 pt-28 pb-20 sm:px-5">
 
-    <!-- Hero / Profile Header (Centered Editorial Layout) -->
-    <section class="reveal reveal-1 flex flex-col items-center text-center py-6">
-      <div class="relative mb-5">
-        <div class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl ring-1 ring-white/5 sm:h-28 sm:w-28">
-          <!-- Pas deploy, ganti span di bawah pake: <img src="./assets/IMG_7495.jpeg" alt="Ghani" class="h-full w-full object-cover" /> -->
-          <span class="font-mono text-[11px] leading-tight text-zinc-500 text-center px-2">IMG_7495<br/>.jpeg</span>
-        </div>
-        <span class="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-zinc-950 bg-emerald-400" title="Active"></span>
-      </div>
-
-      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/75 px-3 py-1 font-mono text-[11px] text-zinc-300">
-        Night-shift tinkering
-      </div>
-
-      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-        Ghani <span class="font-normal text-zinc-500">(@RadhityaOG)</span>
-      </h1>
-
-      <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-        Developer who builds everything with AI. Focuses on exploring how far different AI models can be pushed to design, build, debug, and ship real working projects.
-      </p>
-
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="#projects" class="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 active:scale-[0.98]">
-          Explore Projects
-        </a>
-        <a href="https://github.com/RadhityaOG" data-transition="GitHub Profile" class="site-link rounded-lg border border-zinc-800 bg-zinc-900/80 px-5 py-2.5 text-xs font-medium text-zinc-200 transition hover:border-zinc-600 hover:text-white active:scale-[0.98]">
-          GitHub ↗
-        </a>
-      </div>
-    </section>
-
-    <!-- Bento Quick-Overview Strip -->
-    <section class="reveal reveal-2 mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-      <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 px-4 py-3.5 text-center sm:text-left">
-        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Focus</p>
-        <p class="mt-1 text-sm font-medium text-zinc-200">AI-Assisted Building</p>
-      </div>
-      <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 px-4 py-3.5 text-center sm:text-left">
-        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Ecosystem</p>
-        <p class="mt-1 text-sm font-medium text-zinc-200">2 Live Web Projects</p>
-      </div>
-      <div class="col-span-2 rounded-xl border border-zinc-800/80 bg-zinc-900/35 px-4 py-3.5 text-center sm:col-span-1 sm:text-left">
-        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Location</p>
-        <p class="mt-1 text-sm font-medium text-zinc-200">Bandung, Indonesia</p>
-      </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="reveal reveal-3 mt-16">
-      <div class="mb-5 flex items-center justify-between border-b border-zinc-800 pb-3">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Featured Projects</h2>
-        <span class="font-mono text-xs text-zinc-500">02 LIVE</span>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        <!-- Project 1 -->
-        <article class="glass-card flex flex-col justify-between rounded-xl p-5">
-          <div>
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-white">IPA-Libary</h3>
-              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-400">iOS Repo</span>
+    <!-- Row 1: Hero Bento + Snapshot Stats -->
+    <section class="grid gap-4 md:grid-cols-12">
+      <!-- Hero Card -->
+      <div class="bento-card reveal md:col-span-8 flex flex-col justify-between rounded-3xl p-6 sm:p-8">
+        <div>
+          <div class="flex items-start justify-between gap-4">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#8b5cf6]">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#8b5cf6]"></span>
+              <span data-i18n="statusText">Night-shift tinkering</span>
             </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
-              All-in-one iOS sideloading repository (GHN Library) with auto-updated <code class="font-mono text-xs text-zinc-300">repo.json</code>, compatible with AltStore, SideStore, ESign, FlekSt0re, and Feather.
+
+            <!-- Profile Photo (Auto-fallback jika gambar belum diupload) -->
+            <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 sm:h-20 sm:w-20">
+              <img
+                src="./assets/IMG_7495.jpeg"
+                alt="Ghani"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 flex items-center justify-center font-mono text-xl font-bold text-[#8b5cf6]">
+                G
+              </div>
+            </div>
+          </div>
+
+          <p data-i18n="heroRole" class="mt-5 font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
+            AI-Assisted Developer
+          </p>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+            Ghani <span class="font-normal text-[var(--muted)]">(@RadhityaOG)</span>
+          </h1>
+          <p data-i18n="heroBio" class="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
+            Developer yang bikin semuanya pake AI. Fokus ngulik sejauh mana berbagai model AI bisa di-push buat ngerancang, ngebangun, nge-debug, dan nge-ship project yang beneran jalan.
+          </p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href="#projects"
+            data-i18n="btnProjects"
+            class="rounded-xl bg-[#8b5cf6] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#7c3aed]"
+          >
+            Lihat Projects
+          </a>
+          <a
+            href="https://github.com/RadhityaOG"
+            target="_blank"
+            rel="noopener"
+            data-i18n="btnGithub"
+            class="rounded-xl border border-[var(--border)] px-5 py-2.5 text-xs font-medium transition hover:border-[#8b5cf6]/50"
+          >
+            GitHub Profile
+          </a>
+        </div>
+      </div>
+
+      <!-- Snapshot Stats Bento Card -->
+      <div class="bento-card reveal delay-1 md:col-span-4 flex flex-col justify-between rounded-3xl p-6">
+        <div>
+          <span data-i18n="statHeading" class="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+            Ringkasan
+          </span>
+
+          <div class="mt-5 space-y-5">
+            <div>
+              <div class="text-3xl font-bold tracking-tight text-[#8b5cf6]">
+                <span class="counter" data-target="8">0</span>
+              </div>
+              <p data-i18n="statRepos" class="text-xs text-[var(--muted)]">Total Repo</p>
+            </div>
+
+            <div class="border-t border-[var(--border)] pt-4">
+              <div class="text-3xl font-bold tracking-tight">
+                <span class="counter" data-target="11">0</span>
+              </div>
+              <p data-i18n="statStars" class="text-xs text-[var(--muted)]">Pinned Stars</p>
+            </div>
+
+            <div class="border-t border-[var(--border)] pt-4">
+              <div class="text-3xl font-bold tracking-tight">
+                <span class="counter" data-target="2">0</span>
+              </div>
+              <p data-i18n="statLive" class="text-xs text-[var(--muted)]">Web Live</p>
+            </div>
+          </div>
+        </div>
+
+        <p data-i18n="locationNote" class="mt-6 border-t border-[var(--border)] pt-4 font-mono text-[11px] text-[var(--muted)]">
+          Bandung, Indonesia
+        </p>
+      </div>
+    </section>
+
+    <!-- Row 2: Featured Projects (Asymmetric Bento) -->
+    <section id="projects" class="mt-14">
+      <div class="reveal mb-5 flex items-center justify-between">
+        <h2 data-i18n="projectsHeading" class="text-sm font-semibold uppercase tracking-wider">
+          Featured Projects
+        </h2>
+        <span data-i18n="projectsSub" class="font-mono text-xs text-[#8b5cf6]">02 ACTIVE</span>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-12">
+        <!-- Project 1: Wider Bento -->
+        <article class="bento-card reveal delay-1 md:col-span-7 flex flex-col justify-between rounded-3xl p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold tracking-tight">IPA-Libary</h3>
+              <div class="flex items-center gap-2 font-mono text-[11px]">
+                <span class="rounded-md border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-2 py-0.5 text-[#8b5cf6]">iOS Repo</span>
+                <span class="text-[var(--muted)]">★ 10</span>
+              </div>
+            </div>
+            <p data-i18n="proj1Desc" class="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+              Repository sideloading iOS all-in-one (GHN Library) dengan repo.json auto-update. Kompatibel sama AltStore, SideStore, ESign, FlekSt0re, dan Feather.
             </p>
           </div>
-          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3.5 text-xs font-medium">
-            <a href="https://radhityaog.github.io/IPA-Libary/" data-transition="GHN Library" class="site-link text-white hover:underline">Open Site ↗</a>
-            <a href="https://github.com/RadhityaOG/IPA-Libary" data-transition="IPA-Libary Repo" class="site-link text-zinc-400 hover:text-zinc-200">Source Code</a>
+          <div class="mt-6 flex items-center gap-5 border-t border-[var(--border)] pt-4 text-xs font-medium">
+            <a
+              href="https://radhityaog.github.io/IPA-Libary/"
+              target="_blank"
+              rel="noopener"
+              data-i18n="liveSite"
+              class="text-[#8b5cf6] transition hover:opacity-80"
+            >
+              Buka Web ↗
+            </a>
+            <a
+              href="https://github.com/RadhityaOG/IPA-Libary"
+              target="_blank"
+              rel="noopener"
+              data-i18n="sourceCode"
+              class="text-[var(--muted)] transition hover:text-[var(--text)]"
+            >
+              Source Code
+            </a>
           </div>
         </article>
 
-        <!-- Project 2 -->
-        <article class="glass-card flex flex-col justify-between rounded-xl p-5">
+        <!-- Project 2: Compact Bento -->
+        <article class="bento-card reveal delay-2 md:col-span-5 flex flex-col justify-between rounded-3xl p-6">
           <div>
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-white">AI-FOR-WHATSAPP</h3>
-              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-400">Node.js Bot</span>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold tracking-tight">AI-FOR-WHATSAPP</h3>
+              <div class="flex items-center gap-2 font-mono text-[11px]">
+                <span class="rounded-md border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-2 py-0.5 text-[#8b5cf6]">Node.js Bot</span>
+                <span class="text-[var(--muted)]">★ 1</span>
+              </div>
             </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
-              Beginner-friendly WhatsApp AI bot starter kit using Baileys, Gemini & OpenAI-compatible APIs, RAM memory, multi-bubble batching, auto-pause, and optional Tavily search.
+            <p data-i18n="proj2Desc" class="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+              Starter kit bot WA AI ramah pemula pake Node.js &amp; Baileys. Support Gemini &amp; API kompatibel OpenAI, RAM memory, multi-bubble batching, auto-pause, dan opsional Tavily search.
             </p>
           </div>
-          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3.5 text-xs font-medium">
-            <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" data-transition="AI-FOR-WHATSAPP" class="site-link text-white hover:underline">Open Site ↗</a>
-            <a href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP" data-transition="AI-FOR-WHATSAPP Repo" class="site-link text-zinc-400 hover:text-zinc-200">Source Code</a>
+          <div class="mt-6 flex items-center gap-5 border-t border-[var(--border)] pt-4 text-xs font-medium">
+            <a
+              href="https://radhityaog.github.io/AI-FOR-WHATSAPP/"
+              target="_blank"
+              rel="noopener"
+              data-i18n="liveSite"
+              class="text-[#8b5cf6] transition hover:opacity-80"
+            >
+              Buka Web ↗
+            </a>
+            <a
+              href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP"
+              target="_blank"
+              rel="noopener"
+              data-i18n="sourceCode"
+              class="text-[var(--muted)] transition hover:text-[var(--text)]"
+            >
+              Source Code
+            </a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Skills & Tools Section -->
-    <section class="reveal reveal-4 mt-14">
-      <div class="mb-5 border-b border-zinc-800 pb-3">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Skills & Environment</h2>
+    <!-- Row 3: Skills & Stack -->
+    <section class="mt-14">
+      <div class="reveal mb-5">
+        <h2 data-i18n="skillsHeading" class="text-sm font-semibold uppercase tracking-wider">
+          Skills &amp; Stack
+        </h2>
       </div>
-      <div class="grid gap-3 sm:grid-cols-3 text-sm">
-        <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4 transition hover:border-zinc-700">
-          <h3 class="font-mono text-xs text-zinc-400">AI & Integration</h3>
-          <p class="mt-2 text-zinc-200 leading-relaxed">AI-Assisted Dev, Gemini API, OpenAI-compatible APIs, Tavily Search</p>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="bento-card reveal delay-1 rounded-3xl p-5">
+          <h3 data-i18n="skill1Title" class="font-mono text-xs text-[#8b5cf6]">AI &amp; Integration</h3>
+          <p data-i18n="skill1Body" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            AI-Assisted Dev, Gemini API, OpenAI-compatible APIs, prompt engineering, dan integrasi Tavily Search.
+          </p>
         </div>
-        <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4 transition hover:border-zinc-700">
-          <h3 class="font-mono text-xs text-zinc-400">Bot & Backend</h3>
-          <p class="mt-2 text-zinc-200 leading-relaxed">Node.js, Baileys, PM2, Linux VPS, Termius</p>
+        <div class="bento-card reveal delay-2 rounded-3xl p-5">
+          <h3 data-i18n="skill2Title" class="font-mono text-xs text-[#8b5cf6]">Bot &amp; Automation</h3>
+          <p data-i18n="skill2Body" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Self-hosting bot WhatsApp pake Node.js, Baileys, PM2, Linux VPS, dan remote workflow lewat Termius.
+          </p>
         </div>
-        <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4 transition hover:border-zinc-700">
-          <h3 class="font-mono text-xs text-zinc-400">Web & Hosting</h3>
-          <p class="mt-2 text-zinc-200 leading-relaxed">HTML, CSS, JavaScript, GitHub Pages, Netlify</p>
+        <div class="bento-card reveal delay-3 rounded-3xl p-5">
+          <h3 data-i18n="skill3Title" class="font-mono text-xs text-[#8b5cf6]">Web &amp; Deployment</h3>
+          <p data-i18n="skill3Body" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Bikin web statis ringan pake HTML, CSS, JavaScript, repo JSON otomatis, GitHub Pages, dan Netlify.
+          </p>
         </div>
       </div>
     </section>
 
+    <!-- Row 4: Philosophy Full-Width Bento -->
+    <section class="mt-4">
+      <div class="bento-card reveal rounded-3xl p-6 sm:p-7">
+        <h3 data-i18n="approachTitle" class="font-mono text-xs uppercase tracking-widest text-[#8b5cf6]">
+          Cara Gua Kerja
+        </h3>
+        <p data-i18n="approachBody" class="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
+          Semua kode di ekosistem ini lahir dari kolaborasi intens bareng berbagai model AI — bukan buat jalan pintas, tapi buat nguji batas apa yang beneran bisa di-ship lewat eksplorasi, debugging, dan iterasi cepat.
+        </p>
+      </div>
+    </section>
   </main>
 
-  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
-    RadhityaOG · Built with AI exploration in mind.
+  <footer class="border-t border-[var(--border)] py-8 text-center text-xs text-[var(--muted)]">
+    <span data-i18n="footerText">RadhityaOG · Dibangun &amp; di-iterasi pake eksplorasi AI.</span>
   </footer>
 
   <script>
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); } catch {}
+      },
+    };
+
+    // Translations (ID / EN)
+    const translations = {
+      id: {
+        navEcosystem: 'Ekosistem',
+        navSubtitle: 'Semua web jalan terpisah, tapi nyambung lewat satu navigasi.',
+        statusText: 'Night-shift tinkering',
+        heroRole: 'AI-Assisted Developer',
+        heroBio: 'Developer yang bikin semuanya pake AI. Fokus ngulik sejauh mana berbagai model AI bisa di-push buat ngerancang, ngebangun, nge-debug, dan nge-ship project yang beneran jalan.',
+        btnProjects: 'Lihat Projects',
+        btnGithub: 'GitHub Profile',
+        statHeading: 'Ringkasan',
+        statRepos: 'Total Repo',
+        statStars: 'Pinned Stars',
+        statLive: 'Web Live',
+        locationNote: 'Bandung, Indonesia',
+        projectsHeading: 'Featured Projects',
+        projectsSub: '02 ACTIVE',
+        proj1Desc: 'Repository sideloading iOS all-in-one (GHN Library) dengan repo.json auto-update. Kompatibel sama AltStore, SideStore, ESign, FlekSt0re, dan Feather.',
+        proj2Desc: 'Starter kit bot WA AI ramah pemula pake Node.js & Baileys. Support Gemini & API kompatibel OpenAI, RAM memory, multi-bubble batching, auto-pause, dan opsional Tavily search.',
+        liveSite: 'Buka Web ↗',
+        sourceCode: 'Source Code',
+        skillsHeading: 'Skills & Stack',
+        skill1Title: 'AI & Integration',
+        skill1Body: 'AI-Assisted Dev, Gemini API, OpenAI-compatible APIs, prompt engineering, dan integrasi Tavily Search.',
+        skill2Title: 'Bot & Automation',
+        skill2Body: 'Self-hosting bot WhatsApp pake Node.js, Baileys, PM2, Linux VPS, dan remote workflow lewat Termius.',
+        skill3Title: 'Web & Deployment',
+        skill3Body: 'Bikin web statis ringan pake HTML, CSS, JavaScript, repo JSON otomatis, GitHub Pages, dan Netlify.',
+        approachTitle: 'Cara Gua Kerja',
+        approachBody: 'Semua kode di ekosistem ini lahir dari kolaborasi intens bareng berbagai model AI — bukan buat jalan pintas, tapi buat nguji batas apa yang beneran bisa di-ship lewat eksplorasi, debugging, dan iterasi cepat.',
+        footerText: 'RadhityaOG · Dibangun & di-iterasi pake eksplorasi AI.',
+      },
+      en: {
+        navEcosystem: 'Ecosystem',
+        navSubtitle: 'Separate repos, unified under one navigation.',
+        statusText: 'Night-shift tinkering',
+        heroRole: 'AI-Assisted Developer',
+        heroBio: 'Developer who builds everything with AI. Focused on exploring how far different AI models can be pushed to design, build, debug, and ship real working projects.',
+        btnProjects: 'Explore Projects',
+        btnGithub: 'GitHub Profile',
+        statHeading: 'Snapshot',
+        statRepos: 'Total Repos',
+        statStars: 'Pinned Stars',
+        statLive: 'Live Sites',
+        locationNote: 'Bandung, Indonesia',
+        projectsHeading: 'Featured Projects',
+        projectsSub: '02 ACTIVE',
+        proj1Desc: 'All-in-one iOS sideloading repository (GHN Library) with auto-updated repo.json. Compatible with AltStore, SideStore, ESign, FlekSt0re, and Feather.',
+        proj2Desc: 'Beginner-friendly WhatsApp AI bot starter kit using Node.js & Baileys. Supports Gemini & OpenAI-compatible APIs, RAM memory, multi-bubble batching, auto-pause, and optional Tavily search.',
+        liveSite: 'Live Site ↗',
+        sourceCode: 'Source Code',
+        skillsHeading: 'Skills & Stack',
+        skill1Title: 'AI & Integration',
+        skill1Body: 'AI-Assisted Dev, Gemini API, OpenAI-compatible APIs, prompt engineering, and Tavily Search integration.',
+        skill2Title: 'Bot & Automation',
+        skill2Body: 'Self-hosting WhatsApp bots with Node.js, Baileys, PM2, Linux VPS, and remote workflows via Termius.',
+        skill3Title: 'Web & Deployment',
+        skill3Body: 'Building lightweight static sites with HTML, CSS, JavaScript, automated JSON feeds, GitHub Pages, and Netlify.',
+        approachTitle: 'How I Build',
+        approachBody: 'Every project in this ecosystem is built through close iteration with multiple AI models — not as a lazy shortcut, but to test how far AI can actually go in shipping working software.',
+        footerText: 'RadhityaOG · Built & iterated through AI exploration.',
+      },
+    };
+
+    // Language Switch
+    const langBtn = document.getElementById('langBtn');
+    const langID = document.getElementById('langID');
+    const langEN = document.getElementById('langEN');
+    let currentLang = safeStorage.get('ghn-lang') || 'id';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      langID.className = lang === 'id' ? 'text-[#8b5cf6] font-semibold' : 'opacity-45';
+      langEN.className = lang === 'en' ? 'text-[#8b5cf6] font-semibold' : 'opacity-45';
+      safeStorage.set('ghn-lang', lang);
+    }
+
+    langBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'id' ? 'en' : 'id');
+    });
+    applyLanguage(currentLang);
+
+    // Theme Switch (Dark #050505 / Light #f5f5f7)
+    const themeBtn = document.getElementById('themeBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+      safeStorage.set('ghn-theme', theme);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+    applyTheme(safeStorage.get('ghn-theme') || 'dark');
+
+    // Floating Navbar scroll depth
+    const floatingNav = document.getElementById('floatingNav');
+    window.addEventListener('scroll', () => {
+      floatingNav.classList.toggle('nav-scrolled', window.scrollY > 18);
+    }, { passive: true });
+
+    // Ecosystem Drawer
     const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeBtn');
     const menuDrawer = document.getElementById('menuDrawer');
     const menuOverlay = document.getElementById('menuOverlay');
     const drawerLinks = document.querySelectorAll('.drawer-link');
-    const pageTransition = document.getElementById('pageTransition');
-    const transitionLabel = document.getElementById('transitionLabel');
-    const siteLinks = document.querySelectorAll('.site-link');
 
     function openMenu() {
       menuOverlay.classList.remove('hidden');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => {
         menuOverlay.classList.remove('opacity-0');
-        menuDrawer.classList.remove('translate-x-full');
+        menuDrawer.classList.remove('translate-x-[115%]');
       });
     }
 
     function closeMenu() {
       menuOverlay.classList.add('opacity-0');
-      menuDrawer.classList.add('translate-x-full');
+      menuDrawer.classList.add('translate-x-[115%]');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
       setTimeout(() => {
         menuOverlay.classList.add('hidden');
-      }, 250);
+      }, 280);
     }
 
     menuBtn.addEventListener('click', openMenu);
     closeBtn.addEventListener('click', closeMenu);
     menuOverlay.addEventListener('click', closeMenu);
-    drawerLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-    // Seamless cross-site navigation transition
-    siteLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('#')) return;
-
-        e.preventDefault();
-        const label = link.getAttribute('data-transition') || 'Redirecting';
-        transitionLabel.textContent = `Opening ${label}...`;
-        pageTransition.classList.add('active');
-
-        setTimeout(() => {
-          window.location.href = href;
-        }, 380);
-      });
+    drawerLinks.forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+      }
     });
 
-    // Reset overlay if user navigates back using browser back button (bfcache)
-    window.addEventListener('pageshow', () => {
-      pageTransition.classList.remove('active');
-    });
+    // Scroll Reveal & Animated Counters
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = document.querySelectorAll('.counter');
+
+    function animateCounter(el) {
+      const target = Number(el.getAttribute('data-target')) || 0;
+      if (reducedMotion) {
+        el.textContent = target;
+        return;
+      }
+      const duration = 850;
+      const start = performance.now();
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    if (reducedMotion) {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      counters.forEach(animateCounter);
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            entry.target.querySelectorAll('.counter').forEach(animateCounter);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    }
   </script>
 </body>
 </html>
