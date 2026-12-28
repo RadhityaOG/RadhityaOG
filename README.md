@@ -13,7 +13,8 @@ I am a developer who builds everything with AI. Rather than treating AI as just 
   Live site: [radhityaog.github.io/IPA-Libary](https://radhityaog.github.io/IPA-Libary/)
 
 - **[AI-FOR-WHATSAPP](https://github.com/RadhityaOG/AI-FOR-WHATSAPP)**  
-  Beginner-friendly WhatsApp AI bot starter kit built with Node.js and Baileys. Supports Google Gemini and OpenAI-compatible APIs, RAM memory, multi-bubble batching, manual-reply auto-pause, and optional Tavily web search.
+  Beginner-friendly WhatsApp AI bot starter kit built with Node.js and Baileys. Supports Google Gemini and OpenAI-compatible APIs, RAM memory, multi-bubble batching, manual-reply auto-pause, and optional Tavily web search.  
+  Live site: [radhityaog.github.io/AI-FOR-WHATSAPP](https://radhityaog.github.io/AI-FOR-WHATSAPP/)
 
 ---
 
