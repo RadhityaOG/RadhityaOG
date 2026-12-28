@@ -22,49 +22,127 @@
     }
   </script>
   <style>
-    body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      background-image: radial-gradient(circle at 50% 0%, rgba(39, 39, 42, 0.35), transparent 55%);
+    :root {
+      --bg-base: #09090b;
+      --surface: rgba(24, 24, 27, 0.55);
+      --border-subtle: rgba(63, 63, 70, 0.45);
+      --border-hover: rgba(113, 113, 122, 0.7);
     }
+
+    body {
+      background-color: var(--bg-base);
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(63, 63, 70, 0.25), transparent 55%),
+        radial-gradient(circle at 100% 40%, rgba(39, 39, 42, 0.18), transparent 45%);
+      overflow-x: hidden;
+    }
+
     .glass-nav {
       background: rgba(9, 9, 11, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: rgba(39, 39, 42, 0.52);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+    }
+
     .drawer-transition {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
-    @keyframes fadeUp {
+
+    /* Smooth Enter Animation */
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-    .animate-fade-up {
-      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    .reveal {
+      opacity: 0;
+      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .delay-1 { animation-delay: 0.1s; opacity: 0; }
-    .delay-2 { animation-delay: 0.2s; opacity: 0; }
-    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.14s; }
+    .reveal-3 { animation-delay: 0.22s; }
+    .reveal-4 { animation-delay: 0.3s; }
+
+    /* Seamless Cross-Site Transition Curtain */
+    #pageTransition {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #09090b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #pageTransition.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleX(0.35); opacity: 0.4; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+    .loading-bar {
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f4f4f5, transparent);
+      transform-origin: center;
+      animation: pulseBar 1s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-zinc-700 selection:text-white">
 
-  <!-- Unified Floating Navbar -->
+  <!-- Cross-Site Page Transition Overlay -->
+  <div id="pageTransition" aria-hidden="true">
+    <div class="flex flex-col items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 font-mono text-sm font-semibold text-white">
+        G
+      </div>
+      <div class="loading-bar rounded-full"></div>
+      <p id="transitionLabel" class="font-mono text-[11px] tracking-wider text-zinc-400 uppercase">Opening project...</p>
+    </div>
+  </div>
+
+  <!-- Unified Ecosystem Navbar (Persis gaya IPA Library) -->
   <header class="glass-nav fixed top-0 left-0 right-0 z-40 border-b border-zinc-800/80">
     <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5">
-      <a href="#beranda" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition hover:opacity-90">
-        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-800 font-mono text-xs text-zinc-200 border border-zinc-700">G</span>
+      <a href="#beranda" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition hover:opacity-85">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800 font-mono text-xs text-zinc-200">G</span>
         <span>RadhityaOG</span>
+        <span class="hidden rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] font-normal text-zinc-400 sm:inline-block">hub</span>
       </a>
 
       <!-- Hamburger Button (Garis 3) -->
-      <button id="menuBtn" aria-label="Toggle Menu" class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+      <button id="menuBtn" aria-label="Toggle Menu" class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-300 transition hover:border-zinc-600 hover:text-white active:scale-95">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -73,12 +151,12 @@
   </header>
 
   <!-- Overlay & Slide-out Drawer Menu -->
-  <div id="menuOverlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-200"></div>
+  <div id="menuOverlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm opacity-0 transition-opacity duration-200"></div>
   <aside id="menuDrawer" class="drawer-transition fixed top-0 right-0 z-50 flex h-full w-72 translate-x-full flex-col justify-between border-l border-zinc-800 bg-zinc-950 p-6 shadow-2xl">
     <div>
       <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
         <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">Ecosystem Hub</span>
-        <button id="closeBtn" aria-label="Close Menu" class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white">
+        <button id="closeBtn" aria-label="Close Menu" class="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-900 hover:text-white">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -86,16 +164,16 @@
       </div>
 
       <nav class="mt-6 flex flex-col gap-1.5">
-        <a href="https://radhityaog.github.io/IPA-Libary/" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+        <a href="https://radhityaog.github.io/IPA-Libary/" data-transition="GHN Library" class="drawer-link site-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
           <span>GHN Library (IPA Repo)</span>
           <span class="text-xs text-zinc-500">↗</span>
         </a>
-        <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+        <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" data-transition="AI-FOR-WHATSAPP" class="drawer-link site-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
           <span>AI-FOR-WHATSAPP</span>
           <span class="text-xs text-zinc-500">↗</span>
         </a>
         <div class="my-2 border-t border-zinc-800/70"></div>
-        <a href="https://github.com/RadhityaOG" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-white">
+        <a href="https://github.com/RadhityaOG" data-transition="GitHub Profile" class="drawer-link site-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-white">
           <span>GitHub Profile</span>
           <span class="text-xs text-zinc-500">↗</span>
         </a>
@@ -108,42 +186,59 @@
     </div>
   </aside>
 
-  <!-- Main Content (Centered Beranda Style) -->
-  <main id="beranda" class="mx-auto max-w-4xl px-5 pt-28 pb-20">
+  <!-- Main Content: Beranda / Profile Hub -->
+  <main id="beranda" class="mx-auto max-w-4xl px-5 pt-28 pb-24">
 
-    <!-- Hero Section (Centered) -->
-    <section class="animate-fade-up flex flex-col items-center text-center pt-6 pb-10">
-      <!-- Profile Avatar -->
-      <div class="mb-5 h-24 w-24 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-xl ring-1 ring-white/5 flex items-center justify-center sm:h-28 sm:w-28">
-        <!-- Ganti span di bawah ini dengan: <img src="./assets/IMG_7495.jpeg" alt="Ghani" class="h-full w-full object-cover" /> -->
-        <span class="font-mono text-xs text-zinc-500 text-center px-2">IMG_7495<br/>.jpeg</span>
+    <!-- Hero / Profile Header (Centered Editorial Layout) -->
+    <section class="reveal reveal-1 flex flex-col items-center text-center py-6">
+      <div class="relative mb-5">
+        <div class="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl ring-1 ring-white/5 sm:h-28 sm:w-28">
+          <!-- Pas deploy, ganti span di bawah pake: <img src="./assets/IMG_7495.jpeg" alt="Ghani" class="h-full w-full object-cover" /> -->
+          <span class="font-mono text-[11px] leading-tight text-zinc-500 text-center px-2">IMG_7495<br/>.jpeg</span>
+        </div>
+        <span class="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-zinc-950 bg-emerald-400" title="Active"></span>
       </div>
 
-      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono text-xs text-zinc-300">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/75 px-3 py-1 font-mono text-[11px] text-zinc-300">
         Night-shift tinkering
       </div>
 
       <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-        Ghani <span class="text-zinc-500 font-normal">(@RadhityaOG)</span>
+        Ghani <span class="font-normal text-zinc-500">(@RadhityaOG)</span>
       </h1>
 
       <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
         Developer who builds everything with AI. Focuses on exploring how far different AI models can be pushed to design, build, debug, and ship real working projects.
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <a href="#projects" class="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
-          Lihat Projects
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="#projects" class="rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200 active:scale-[0.98]">
+          Explore Projects
         </a>
-        <a href="https://github.com/RadhityaOG" target="_blank" rel="noopener" class="rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-2.5 text-xs font-medium text-zinc-200 transition hover:border-zinc-600 hover:text-white">
-          GitHub Profile ↗
+        <a href="https://github.com/RadhityaOG" data-transition="GitHub Profile" class="site-link rounded-lg border border-zinc-800 bg-zinc-900/80 px-5 py-2.5 text-xs font-medium text-zinc-200 transition hover:border-zinc-600 hover:text-white active:scale-[0.98]">
+          GitHub ↗
         </a>
       </div>
     </section>
 
+    <!-- Bento Quick-Overview Strip -->
+    <section class="reveal reveal-2 mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 px-4 py-3.5 text-center sm:text-left">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Focus</p>
+        <p class="mt-1 text-sm font-medium text-zinc-200">AI-Assisted Building</p>
+      </div>
+      <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 px-4 py-3.5 text-center sm:text-left">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Ecosystem</p>
+        <p class="mt-1 text-sm font-medium text-zinc-200">2 Live Web Projects</p>
+      </div>
+      <div class="col-span-2 rounded-xl border border-zinc-800/80 bg-zinc-900/35 px-4 py-3.5 text-center sm:col-span-1 sm:text-left">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Location</p>
+        <p class="mt-1 text-sm font-medium text-zinc-200">Bandung, Indonesia</p>
+      </div>
+    </section>
+
     <!-- Featured Projects Section -->
-    <section id="projects" class="animate-fade-up delay-1 mt-12">
+    <section id="projects" class="reveal reveal-3 mt-16">
       <div class="mb-5 flex items-center justify-between border-b border-zinc-800 pb-3">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Featured Projects</h2>
         <span class="font-mono text-xs text-zinc-500">02 LIVE</span>
@@ -151,45 +246,45 @@
 
       <div class="grid gap-4 sm:grid-cols-2">
         <!-- Project 1 -->
-        <article class="group flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-600 hover:bg-zinc-900/70">
+        <article class="glass-card flex flex-col justify-between rounded-xl p-5">
           <div>
             <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-white group-hover:text-zinc-100">IPA-Libary</h3>
+              <h3 class="font-semibold text-white">IPA-Libary</h3>
               <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-400">iOS Repo</span>
             </div>
             <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
               All-in-one iOS sideloading repository (GHN Library) with auto-updated <code class="font-mono text-xs text-zinc-300">repo.json</code>, compatible with AltStore, SideStore, ESign, FlekSt0re, and Feather.
             </p>
           </div>
-          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3 text-xs font-medium">
-            <a href="https://radhityaog.github.io/IPA-Libary/" target="_blank" rel="noopener" class="text-white hover:underline">Live Site ↗</a>
-            <a href="https://github.com/RadhityaOG/IPA-Libary" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">Source Code</a>
+          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3.5 text-xs font-medium">
+            <a href="https://radhityaog.github.io/IPA-Libary/" data-transition="GHN Library" class="site-link text-white hover:underline">Open Site ↗</a>
+            <a href="https://github.com/RadhityaOG/IPA-Libary" data-transition="IPA-Libary Repo" class="site-link text-zinc-400 hover:text-zinc-200">Source Code</a>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="group flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-600 hover:bg-zinc-900/70">
+        <article class="glass-card flex flex-col justify-between rounded-xl p-5">
           <div>
             <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-white group-hover:text-zinc-100">AI-FOR-WHATSAPP</h3>
+              <h3 class="font-semibold text-white">AI-FOR-WHATSAPP</h3>
               <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-400">Node.js Bot</span>
             </div>
             <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
               Beginner-friendly WhatsApp AI bot starter kit using Baileys, Gemini & OpenAI-compatible APIs, RAM memory, multi-bubble batching, auto-pause, and optional Tavily search.
             </p>
           </div>
-          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3 text-xs font-medium">
-            <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" target="_blank" rel="noopener" class="text-white hover:underline">Live Site ↗</a>
-            <a href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">Source Code</a>
+          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3.5 text-xs font-medium">
+            <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" data-transition="AI-FOR-WHATSAPP" class="site-link text-white hover:underline">Open Site ↗</a>
+            <a href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP" data-transition="AI-FOR-WHATSAPP Repo" class="site-link text-zinc-400 hover:text-zinc-200">Source Code</a>
           </div>
         </article>
       </div>
     </section>
 
     <!-- Skills & Tools Section -->
-    <section class="animate-fade-up delay-2 mt-14">
+    <section class="reveal reveal-4 mt-14">
       <div class="mb-5 border-b border-zinc-800 pb-3">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Skills & Tools</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Skills & Environment</h2>
       </div>
       <div class="grid gap-3 sm:grid-cols-3 text-sm">
         <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4 transition hover:border-zinc-700">
@@ -209,7 +304,7 @@
 
   </main>
 
-  <footer class="animate-fade-up delay-3 border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
     RadhityaOG · Built with AI exploration in mind.
   </footer>
 
@@ -219,6 +314,9 @@
     const menuDrawer = document.getElementById('menuDrawer');
     const menuOverlay = document.getElementById('menuOverlay');
     const drawerLinks = document.querySelectorAll('.drawer-link');
+    const pageTransition = document.getElementById('pageTransition');
+    const transitionLabel = document.getElementById('transitionLabel');
+    const siteLinks = document.querySelectorAll('.site-link');
 
     function openMenu() {
       menuOverlay.classList.remove('hidden');
@@ -240,6 +338,28 @@
     closeBtn.addEventListener('click', closeMenu);
     menuOverlay.addEventListener('click', closeMenu);
     drawerLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    // Seamless cross-site navigation transition
+    siteLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+
+        e.preventDefault();
+        const label = link.getAttribute('data-transition') || 'Redirecting';
+        transitionLabel.textContent = `Opening ${label}...`;
+        pageTransition.classList.add('active');
+
+        setTimeout(() => {
+          window.location.href = href;
+        }, 380);
+      });
+    });
+
+    // Reset overlay if user navigates back using browser back button (bfcache)
+    window.addEventListener('pageshow', () => {
+      pageTransition.classList.remove('active');
+    });
   </script>
 </body>
 </html>
