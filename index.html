@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghani (RadhityaOG) — AI-Assisted Developer Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .drawer-transition {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-zinc-700 selection:text-white">
+
+  <!-- Unified Navbar -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-40 border-b border-zinc-800/80">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5">
+      <a href="#beranda" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-800 font-mono text-xs text-zinc-200 border border-zinc-700">G</span>
+        <span>RadhityaOG</span>
+      </a>
+
+      <!-- Hamburger Button (Garis 3) -->
+      <button id="menuBtn" aria-label="Toggle Menu" class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Overlay & Slide-out Drawer Menu -->
+  <div id="menuOverlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-200"></div>
+  <aside id="menuDrawer" class="drawer-transition fixed top-0 right-0 z-50 flex h-full w-72 translate-x-full flex-col justify-between border-l border-zinc-800 bg-zinc-950 p-6 shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">Ecosystem Hub</span>
+        <button id="closeBtn" aria-label="Close Menu" class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mt-6 flex flex-col gap-1.5">
+        <a href="#beranda" class="drawer-link flex items-center justify-between rounded-lg bg-zinc-900 px-3.5 py-2.5 text-sm font-medium text-white border border-zinc-800">
+          <span>Beranda (Profile)</span>
+          <span class="font-mono text-[10px] text-emerald-400">HOME</span>
+        </a>
+        <a href="https://radhityaog.github.io/IPA-Libary/" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+          <span>GHN Library (IPA Repo)</span>
+          <span class="text-xs text-zinc-500">↗</span>
+        </a>
+        <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+          <span>AI-FOR-WHATSAPP</span>
+          <span class="text-xs text-zinc-500">↗</span>
+        </a>
+        <a href="https://github.com/RadhityaOG" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-zinc-900 hover:text-white">
+          <span>GitHub Profile</span>
+          <span class="text-xs text-zinc-500">↗</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="border-t border-zinc-800 pt-4 text-xs text-zinc-500">
+      <p class="font-mono">radhityaog.github.io</p>
+      <p class="mt-1">Built & iterated with AI.</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="beranda" class="mx-auto max-w-4xl px-5 pt-28 pb-20">
+    <!-- Hero Section -->
+    <section class="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="max-w-xl">
+        <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono text-xs text-zinc-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          Night-shift tinkering
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Ghani <span class="text-zinc-500 font-normal">(@RadhityaOG)</span>
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          Developer who builds everything with AI. Focuses on exploring how far different AI models can be pushed to design, build, debug, and ship real working projects.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="#projects" class="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">
+            Lihat Projects
+          </a>
+          <a href="https://github.com/RadhityaOG" target="_blank" rel="noopener" class="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-200 transition hover:border-zinc-600 hover:text-white">
+            GitHub Profile
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile Avatar Placeholder (Replace src with ./assets/IMG_7495.jpeg) -->
+      <div class="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 sm:h-28 sm:w-28 flex items-center justify-center">
+        <span class="font-mono text-xs text-zinc-500 text-center px-2">IMG_7495<br/>.jpeg</span>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="mt-16">
+      <div class="mb-5 flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Featured Projects</h2>
+        <span class="font-mono text-xs text-zinc-500">02 LIVE</span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <!-- Project 1 -->
+        <article class="flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-zinc-600">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-white">IPA-Libary</h3>
+              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-400">iOS Repo</span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              All-in-one iOS sideloading repository (GHN Library) with auto-updated <code class="font-mono text-xs text-zinc-300">repo.json</code>, compatible with AltStore, SideStore, ESign, FlekSt0re, and Feather.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3 text-xs font-medium">
+            <a href="https://radhityaog.github.io/IPA-Libary/" target="_blank" rel="noopener" class="text-white hover:underline">Live Site ↗</a>
+            <a href="https://github.com/RadhityaOG/IPA-Libary" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">Source Code</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-5 transition hover:border-zinc-600">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-white">AI-FOR-WHATSAPP</h3>
+              <span class="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-zinc-400">Node.js Bot</span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              Beginner-friendly WhatsApp AI bot starter kit using Baileys, Gemini & OpenAI-compatible APIs, RAM memory, multi-bubble batching, auto-pause, and optional Tavily search.
+            </p>
+          </div>
+          <div class="mt-5 flex items-center gap-4 border-t border-zinc-800/70 pt-3 text-xs font-medium">
+            <a href="https://radhityaog.github.io/AI-FOR-WHATSAPP/" target="_blank" rel="noopener" class="text-white hover:underline">Live Site ↗</a>
+            <a href="https://github.com/RadhityaOG/AI-FOR-WHATSAPP" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">Source Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="mt-14">
+      <div class="mb-5 border-b border-zinc-800 pb-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Skills & Tools</h2>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3 text-sm">
+        <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4">
+          <h3 class="font-mono text-xs text-zinc-400">AI & Integration</h3>
+          <p class="mt-2 text-zinc-200 leading-relaxed">AI-Assisted Dev, Gemini API, OpenAI-compatible APIs, Tavily Search</p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4">
+          <h3 class="font-mono text-xs text-zinc-400">Bot & Backend</h3>
+          <p class="mt-2 text-zinc-200 leading-relaxed">Node.js, Baileys, PM2, Linux VPS, Termius</p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/70 bg-zinc-900/25 p-4">
+          <h3 class="font-mono text-xs text-zinc-400">Web & Hosting</h3>
+          <p class="mt-2 text-zinc-200 leading-relaxed">HTML, CSS, JavaScript, GitHub Pages, Netlify</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
+    RadhityaOG · Built with AI exploration in mind.
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const menuDrawer = document.getElementById('menuDrawer');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+
+    function openMenu() {
+      menuOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        menuOverlay.classList.remove('opacity-0');
+        menuDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeMenu() {
+      menuOverlay.classList.add('opacity-0');
+      menuDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        menuOverlay.classList.add('hidden');
+      }, 250);
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+    drawerLinks.forEach(link => link.addEventListener('click', closeMenu));
+  </script>
+</body>
+</html>
